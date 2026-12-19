@@ -15,10 +15,12 @@ import {
   MailIcon,
   ChevronDownIcon,
   Code2Icon,
+  ExternalLinkIcon,
 } from "lucide-react";
 import DocumentManagementImg from "./assets/document_management.jpg";
 import ExamMarkRecomitionImg from "./assets/exam_mark_recognition.jpg";
 import VoteMarkRecomitionImg from "./assets/vote_mark_recognition.jpg";
+import GlobalcampoImg from "./assets/globalcampo.png";
 import PhotoProfileImg from "./assets/photo_profile.png";
 
 export default function App() {
@@ -35,15 +37,36 @@ export default function App() {
 
   const skills = [
     { name: "C#", level: 95 },
-    { name: "WPF", level: 95 },
+    { name: ".NET 8 / .NET 10", level: 95 },
+    { name: "ASP.NET Core / API REST", level: 90 },
     { name: "SQL Server", level: 85 },
-    { name: "Windows Service", level: 80 },
-    { name: "WCF", level: 80 },
-    { name: "ASP.NET", level: 70 },
-    { name: "Entity Framework", level: 70 },
+    { name: "Oracle", level: 80 },
+    { name: "Entity Framework", level: 80 },
+    { name: "Azure", level: 85 },
+    { name: "Azure DevOps", level: 85 },
+    { name: "Azure Entra ID", level: 80 },
+    { name: "Firebase", level: 80 },
+    { name: "WPF", level: 95 },
+    { name: "WCF / Windows Service", level: 80 },
   ];
 
   const projects = [
+    {
+      title: "Globalcampo - Backend",
+      description:
+        "Backend de Globalcampo para la Fundación Globalcaja. API REST en .NET 8 migrada con éxito a .NET 10 sobre base de datos Oracle, con autenticación mediante Azure Entra ID y Firebase, notificaciones push, procesos en segundo plano de clima y notificaciones, y despliegue en Azure con CI/CD en Azure DevOps.",
+      image: GlobalcampoImg,
+      technologies: [
+        ".NET 8 / .NET 10",
+        "API REST",
+        "Oracle",
+        "Azure Entra ID",
+        "Firebase",
+        "Azure",
+        "Azure DevOps",
+      ],
+      url: "https://www.globalcampo.es/inicio",
+    },
     {
       title: "Sistema de Gestión Documental",
       description:
@@ -210,10 +233,11 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Desarrollador .NET con experiencia en C# y WPF. He trabajado en
-            proyectos de desarrollo de aplicaciones de escritorio. Apasionado
-            por crear soluciones eficientes y escalables. Amante del código
-            limpio y la resolución de problemas.
+            Desarrollador .NET con experiencia en C# y WPF, y en el desarrollo de
+            backends con .NET, APIs REST y servicios cloud en Azure. He trabajado
+            en aplicaciones de escritorio y en proyectos de ámbito internacional.
+            Apasionado por crear soluciones eficientes y escalables. Amante del
+            código limpio y la resolución de problemas.
           </motion.p>
         </div>
         <motion.div
@@ -330,6 +354,17 @@ export default function App() {
                         </Badge>
                       ))}
                     </div>
+                    {project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1 text-sm text-purple-400 hover:text-cyan-300 transition-colors"
+                      >
+                        Ver proyecto
+                        <ExternalLinkIcon className="h-4 w-4" />
+                      </a>
+                    )}
                   </CardContent>
                 </Card>
               </motion.div>
@@ -383,7 +418,7 @@ export default function App() {
 
       <footer className="bg-gray-900/80 backdrop-blur-sm py-6">
         <div className="container mx-auto px-4 text-center text-sm text-gray-400">
-          © 2024 Jose Luis Castillo. Todos los derechos reservados.
+          © 2026 Jose Luis Castillo. Todos los derechos reservados.
         </div>
       </footer>
     </div>
